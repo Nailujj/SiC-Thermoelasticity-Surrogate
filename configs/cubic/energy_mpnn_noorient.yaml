@@ -1,0 +1,18 @@
+# Orientation ablation: drops the (cos4θ, sin4θ) node and (cos4Δθ, sin4Δθ)
+# edge features by name; all other features incl. boundary geometry kept.
+# Checkpoint: wandb 1g6lsj4z.
+# Result: collapses to the feature floor, density within-R² 0.00003
+# ("FINDINGS: neighbourhood-mediated anisotropy").
+run_name: energy-mpnn-h128-l5-noorient
+target: energy
+model: mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+ablate_orientation: true

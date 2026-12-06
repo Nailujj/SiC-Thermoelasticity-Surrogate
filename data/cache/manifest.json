@@ -1,0 +1,18 @@
+{
+  "n_realizations": 49418,
+  "n_nodes": 7633166,
+  "n_edges": 20798589,
+  "input_columns": [
+    "exx",
+    "exy",
+    "eyy",
+    "T",
+    "g1",
+    "g2"
+  ],
+  "ngrains_min": 10,
+  "ngrains_max": 300,
+  "node_order": "material",
+  "domain_extent_m": 9.995036666666666e-06,
+  "area_sum_per_realization_m2": 1.0000000000000004e-10
+}

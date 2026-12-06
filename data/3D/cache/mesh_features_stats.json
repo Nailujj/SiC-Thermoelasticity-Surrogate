@@ -1,0 +1,12 @@
+{
+  "n_realizations": 9987,
+  "n_tets_total": 330211761,
+  "iface_area_min_m2": 4.410814268830496e-19,
+  "iface_area_max_m2": 2.3736811262237258e-11,
+  "nfacet_min": 1,
+  "surf_mean_m2": 1.592922696050705e-11,
+  "boundary_grain_fraction": 0.631845889534801,
+  "interface_flatness_max": 0.024850451414871744,
+  "domain_area_rel_err_max": 1.0380365607964848e-05,
+  "source": "meshes regenerated from (seed, ngrains); see docs/3d/FINDINGS.md"
+}

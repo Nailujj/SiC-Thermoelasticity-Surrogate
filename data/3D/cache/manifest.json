@@ -1,0 +1,24 @@
+{
+  "dim": 3,
+  "n_realizations": 9987,
+  "n_nodes": 2251424,
+  "n_edges": 12381044,
+  "input_columns": [
+    "exx",
+    "eyy",
+    "ezz",
+    "eyz",
+    "exz",
+    "exy",
+    "T",
+    "g1",
+    "g2",
+    "g3"
+  ],
+  "ngrains_min": 50,
+  "ngrains_max": 400,
+  "node_order": "material",
+  "orientation_mode": "rotvec",
+  "domain_extent_m": 9.943923073961309e-06,
+  "vol_sum_per_realization_m3": 1.0000000000410135e-15
+}

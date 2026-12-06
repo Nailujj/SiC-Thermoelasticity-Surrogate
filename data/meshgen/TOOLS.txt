@@ -1,0 +1,29 @@
+Tool versions and build recipe for mesh generation
+==================================================
+
+neper 4.10.1   built from source, github.com/neperfepx/neper tag v4.10.1
+               deps, source-built into the same prefix: GSL 2.8, NLopt 2.8.0.
+               muparser: neper's vendored contrib copy — external muparser
+               headers must NOT be installed in the prefix (they shadow the
+               vendored ones and break the build).
+               cmake flags: -DCMAKE_BUILD_TYPE=Release
+                            -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+               runtime: LD_LIBRARY_PATH=<prefix>/lib:<prefix>/lib64
+
+gmsh 4.15.2    official binary, https://gmsh.info/bin/Linux/gmsh-4.15.2-Linux64.tgz
+
+On this machine both live under /data/NFS/potato/juschmid/psaap-iv/tools
+(prefix: tools/local); generate_meshes.py defaults point there. Elsewhere,
+pass --neper/--gmsh.
+
+Recipe (verbatim from summit_driver.py, the producers' driver; deterministic
+in the stored per-realization (seed, ngrains) from realization_metadata.csv):
+
+  neper -T -n <ngrains> -dim 2 -format geo,tess -id <seed> -o poly \
+        -domain "square(1e-5,1e-5)"
+  gmsh poly.geo -2 -format msh -o poly.msh -v 1 -clmin <d/30> -clmax <d/3>
+        with d = 1e-4/sqrt(ngrains)
+
+Reproduction property: with these tool versions the meshes are byte-exact
+reproducible, and every realization reproduces edges.csv exactly and
+grain_centroids.csv at max abs diff 0.0 (mesh_validation.csv).

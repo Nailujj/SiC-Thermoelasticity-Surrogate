@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "n_real": 300,
+    "n_rot": 6,
+    "n_grains": 65476,
+    "n_edges": 358271,
+    "seeds": {
+      "subset": 7,
+      "rotations": 11
+    },
+    "protocol": "scripts/stage2_audit_3d.py, e3nn feature path, float32 CPU",
+    "date": "2026-10-16"
+  },
+  "arms": {
+    "3d-energy-e3nnv3-l5": {
+      "run": "3d-energy-e3nnv3-l5",
+      "target": "energy",
+      "test_mse": 7.081030022563646e-32,
+      "rot_dev": 1.1953008008826117e-42,
+      "mirror_dev": 0.0,
+      "rot_over_mse": 1.688032386635553e-11,
+      "mirror_over_mse": 0.0
+    },
+    "3d-dissip-e3nnv3-l5": {
+      "run": "3d-dissip-e3nnv3-l5",
+      "target": "dissip",
+      "test_mse": 0.00017160176328240049,
+      "rot_dev": 9.17155033570384e-15,
+      "mirror_dev": 0.0,
+      "rot_over_mse": 5.3446713834813353e-11,
+      "mirror_over_mse": 0.0
+    },
+    "3d-edge_dissip-e3nnv3-l5": {
+      "run": "3d-edge_dissip-e3nnv3-l5",
+      "target": "edge_dissip",
+      "test_mse": 0.05182931504491911,
+      "rot_dev": 4.005544429815029e-12,
+      "mirror_dev": 0.0,
+      "rot_over_mse": 7.728337575643299e-11,
+      "mirror_over_mse": 0.0
+    }
+  }
+}

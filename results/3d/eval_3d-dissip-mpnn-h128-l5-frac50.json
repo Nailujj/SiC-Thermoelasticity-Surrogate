@@ -1,0 +1,14 @@
+{
+  "r2_pooled": 0.9993991900874453,
+  "r2_within": 0.9982119345649116,
+  "mse": 0.0007897939042773554,
+  "mae": 0.020730486513635144,
+  "mse_between": 4.3876818892595455e-06,
+  "mse_within": 0.0007854062223880959,
+  "baseline_mse": 0.11411656768954943,
+  "frac_baseline_err_removed": 0.9930790601201224,
+  "exp_rmse_typical_factor": 1.028501894515936,
+  "corr_adjacent": 0.042196292554351505,
+  "corr_random": 0.0007767863329239597,
+  "n_realizations_sampled": 2047
+}

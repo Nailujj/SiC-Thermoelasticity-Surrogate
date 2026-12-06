@@ -1,0 +1,14 @@
+# 3D energy MPNN, lab frame, h192/6L — stage-3 capacity rung (cubic
+# capacity-step rule; frame-flip test at higher capacity, 3d_plan.md stage 3).
+target: energy
+dataset: "3d"
+model: mpnn
+hidden: 192
+layers: 6
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0

@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "n_real": 300,
+    "n_rot": 6,
+    "n_grains": 65476,
+    "n_edges": 358271,
+    "seeds": {
+      "subset": 7,
+      "rotations": 11
+    },
+    "date": "2026-09-24"
+  },
+  "arms": {
+    "dissip-inv": {
+      "run": "3d-dissip-mpnn-h128-l5",
+      "test_mse": 0.0005199411906196902,
+      "rot_dev": 0.0,
+      "mirror_dev": 9.508042508962167e-06,
+      "rot_over_mse": 0.0,
+      "mirror_over_mse": 0.01828676527364573
+    },
+    "dissip-lab": {
+      "run": "3d-dissip-mpnn-h128-l5-labframe",
+      "test_mse": 0.0012548378141860501,
+      "rot_dev": 0.01349349121993895,
+      "mirror_dev": 0.0006240650658704316,
+      "rot_over_mse": 10.75317548402978,
+      "mirror_over_mse": 0.4973272711543452
+    },
+    "dissip-aug": {
+      "run": "3d-dissip-mpnn-h128-l5-labframe-augment",
+      "test_mse": 0.0010761359619103216,
+      "rot_dev": 0.0004428585246637343,
+      "mirror_dev": 0.00042027740918362523,
+      "rot_over_mse": 0.411526554579206,
+      "mirror_over_mse": 0.39054303922486006
+    },
+    "energy-lab": {
+      "run": "3d-energy-mpnn-h128-l5",
+      "test_mse": 6.526819717007834e-31,
+      "rot_dev": 4.304526254620336e-31,
+      "mirror_dev": 2.8478913628756926e-31,
+      "rot_over_mse": 0.6595135826110591,
+      "mirror_over_mse": 0.4363367591500267
+    },
+    "energy-canon": {
+      "run": "3d-energy-mpnn-h128-l5-canon",
+      "test_mse": 6.873961499106075e-31,
+      "rot_dev": 4.702964548427592e-46,
+      "mirror_dev": 3.070372387848397e-32,
+      "rot_over_mse": 6.841709178963528e-16,
+      "mirror_over_mse": 0.044666709120318525
+    },
+    "energy-aug": {
+      "run": "3d-energy-mpnn-h128-l5-augment",
+      "test_mse": 5.185304955569081e-31,
+      "rot_dev": 9.845769986994235e-32,
+      "mirror_dev": 8.981382186897279e-32,
+      "rot_over_mse": 0.18987832097357663,
+      "mirror_over_mse": 0.17320836988094912
+    },
+    "iface-inv": {
+      "run": "3d-edge_dissip-mpnn-h128-l5",
+      "test_mse": 0.12351484143365431,
+      "rot_dev": 0.0,
+      "mirror_dev": 0.0006355149588576725,
+      "rot_over_mse": 0.0,
+      "mirror_over_mse": 0.005145251789025191
+    },
+    "iface-lab": {
+      "run": "3d-edge_dissip-mpnn-h128-l5-labframe",
+      "test_mse": 0.4153851324800459,
+      "rot_dev": 0.21278750511600694,
+      "mirror_dev": 0.1652107340526346,
+      "rot_over_mse": 0.5122655783214117,
+      "mirror_over_mse": 0.39772904982479346
+    },
+    "iface-aug": {
+      "run": "3d-edge_dissip-mpnn-h128-l5-labframe-augment",
+      "test_mse": 0.40995597421602337,
+      "rot_dev": 0.1344153908173575,
+      "mirror_dev": 0.13186367497228774,
+      "rot_over_mse": 0.3278776241141647,
+      "mirror_over_mse": 0.3216532585589376
+    }
+  }
+}

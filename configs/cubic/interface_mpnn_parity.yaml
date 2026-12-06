@@ -1,0 +1,18 @@
+# P3 — parity EdgeMPNN on the unchanged thermal feature set: parity trunk +
+# the two-direction i<->j readout average, so the per-edge prediction is even
+# under the mirror AND symmetric under endpoint exchange, both structural.
+# Closes the EdgeMPNN's 2.3% sinψ mirror leak. Reference:
+# interface-mpnn-h128-l5, within-R² 0.9856, MSE 0.0588.
+run_name: interface-mpnn-h128-l5-parity
+target: edge_dissip
+model: parity_edge_mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+parity: true

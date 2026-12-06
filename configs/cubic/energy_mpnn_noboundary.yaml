@@ -1,0 +1,18 @@
+# Boundary-geometry ablation of the canonical energy MPNN: drops the
+# mesh-derived features (logP, bnd_frac nodes; logb, nx, ny edges), everything
+# else identical to configs/energy_mpnn_h128l5.yaml. Measures the MPNN-pathway
+# boundary gain for FINDINGS: boundary-length transport signal.
+run_name: energy-mpnn-h128-l5-nobnd
+target: energy
+model: mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+ablate_orientation: false
+ablate_boundary: true

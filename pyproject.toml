@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "poly"
+version = "0.1.0"
+description = "Symmetry-aware graph surrogates for the thermoelastic response of SiC polycrystals (paper code)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.3,<3",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "scipy>=1.11",
+    "wandb>=0.17",
+]
+
+# torch is REQUIRED to train/evaluate but is deliberately NOT a mandatory
+# dependency: this project shares a venv with a JAX/CUDA stack, and the
+# default torch wheel (cu130) fails on the node's CUDA 12.8 driver. Install
+# manually with the cu128 wheel (see README):
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["poly"]

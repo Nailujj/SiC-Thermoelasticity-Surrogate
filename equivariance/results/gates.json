@@ -1,0 +1,585 @@
+{
+ "gate_convention": {
+  "max_rel_energy_change": {
+   "theta - alpha": 7.44264040711413e-16,
+   "theta + alpha": 0.37960057471508174,
+   "mirror+theta - alpha": 8.879202955733401e-16,
+   "mirror+theta + alpha": 0.3731917876121635
+  },
+  "correct_sign_passes": true,
+  "wrong_sign_fails_by": 0.3731917876121635,
+  "pass": true
+ },
+ "gate_closure": {
+  "max_rel_closure_error": 1.7763568394002505e-15,
+  "full_turn_identity_error": 1.6940658945086004e-16,
+  "pass": true
+ },
+ "stage1_parity": {
+  "dissip": {
+   "node": {
+    "logA": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "relA": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "degree": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "logN": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "logP": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "bnd_frac": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    }
+   },
+   "glob": {
+    "log|g|^2": {
+     "rot_max_rel_change": 2.1184389260537305e-16,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    }
+   },
+   "edge": {
+    "cos\u03c8": {
+     "rot_max_rel_change": 2.1094237468059882e-14,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "sin\u03c8": {
+     "rot_max_rel_change": 1.3364309659347028e-14,
+     "rot_verdict": "invariant",
+     "mirror_parity": "odd"
+    },
+    "logL": {
+     "rot_max_rel_change": 8.936632275347377e-16,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "log(min\u221aA/L)": {
+     "rot_max_rel_change": 6.33718262099241e-15,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "\u0394logA": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "logb": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "n\u00b7\u011d": {
+     "rot_max_rel_change": 4.440892099616134e-16,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    }
+   },
+   "_rot_moving": [],
+   "_mirror_odd": [
+    "sin\u03c8"
+   ],
+   "_mirror_broken": [],
+   "_n_columns": 14,
+   "_covariance_law_max_rel": {}
+  },
+  "edge_dissip": {
+   "node": {
+    "logA": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "relA": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "degree": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "logN": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "logP": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "bnd_frac": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    }
+   },
+   "glob": {
+    "log|g|^2": {
+     "rot_max_rel_change": 2.1184389260537305e-16,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    }
+   },
+   "edge": {
+    "cos\u03c8": {
+     "rot_max_rel_change": 2.1094237468059882e-14,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "sin\u03c8": {
+     "rot_max_rel_change": 1.3364309659347028e-14,
+     "rot_verdict": "invariant",
+     "mirror_parity": "odd"
+    },
+    "logL": {
+     "rot_max_rel_change": 8.936632275347377e-16,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "log(min\u221aA/L)": {
+     "rot_max_rel_change": 6.33718262099241e-15,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "\u0394logA": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "logb": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "n\u00b7\u011d": {
+     "rot_max_rel_change": 4.440892099616134e-16,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    }
+   },
+   "_rot_moving": [],
+   "_mirror_odd": [
+    "sin\u03c8"
+   ],
+   "_mirror_broken": [],
+   "_n_columns": 14,
+   "_covariance_law_max_rel": {}
+  },
+  "energy": {
+   "node": {
+    "logA": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "relA": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "degree": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "cos4\u03b8": {
+     "rot_max_rel_change": 2.0,
+     "rot_verdict": "moves",
+     "mirror_parity": "even"
+    },
+    "sin4\u03b8": {
+     "rot_max_rel_change": 2.0,
+     "rot_verdict": "moves",
+     "mirror_parity": "odd"
+    },
+    "logP": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "bnd_frac": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    }
+   },
+   "glob": {
+    "exx": {
+     "rot_max_rel_change": 2.1106035729287833,
+     "rot_verdict": "moves",
+     "mirror_parity": "even"
+    },
+    "exy": {
+     "rot_max_rel_change": 2.1448407753982197,
+     "rot_verdict": "moves",
+     "mirror_parity": "odd"
+    },
+    "eyy": {
+     "rot_max_rel_change": 2.1118119539937865,
+     "rot_verdict": "moves",
+     "mirror_parity": "even"
+    },
+    "T": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "tr(\u03b5)": {
+     "rot_max_rel_change": 2.8891478867340873e-16,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "|dev|": {
+     "rot_max_rel_change": 3.287161433663691e-16,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    }
+   },
+   "edge": {
+    "logL": {
+     "rot_max_rel_change": 8.936632275347377e-16,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "ux": {
+     "rot_max_rel_change": 2.0,
+     "rot_verdict": "moves",
+     "mirror_parity": "even"
+    },
+    "uy": {
+     "rot_max_rel_change": 2.0,
+     "rot_verdict": "moves",
+     "mirror_parity": "odd"
+    },
+    "\u0394logA": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "cos4\u0394\u03b8": {
+     "rot_max_rel_change": 3.5527136788505344e-15,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "sin4\u0394\u03b8": {
+     "rot_max_rel_change": 3.552713680097347e-15,
+     "rot_verdict": "invariant",
+     "mirror_parity": "odd"
+    },
+    "logb": {
+     "rot_max_rel_change": 0.0,
+     "rot_verdict": "invariant",
+     "mirror_parity": "even"
+    },
+    "nx": {
+     "rot_max_rel_change": 2.0,
+     "rot_verdict": "moves",
+     "mirror_parity": "even"
+    },
+    "ny": {
+     "rot_max_rel_change": 2.0,
+     "rot_verdict": "moves",
+     "mirror_parity": "odd"
+    }
+   },
+   "_rot_moving": [
+    "cos4\u03b8",
+    "sin4\u03b8",
+    "exx",
+    "exy",
+    "eyy",
+    "ux",
+    "uy",
+    "nx",
+    "ny"
+   ],
+   "_mirror_odd": [
+    "sin4\u03b8",
+    "exy",
+    "uy",
+    "sin4\u0394\u03b8",
+    "ny"
+   ],
+   "_mirror_broken": [],
+   "_n_columns": 22,
+   "_covariance_law_max_rel": {
+    "(cos4\u03b8,sin4\u03b8)": 1.5543122344971087e-15,
+    "(ux,uy)": 8.021361355089167e-15,
+    "(nx,ny)": 0.0,
+    "(exx,exy,eyy)": 0.0
+   }
+  }
+ },
+ "stage1_negative_control": {
+  "max_rel_change": {
+   "dissip": {
+    "xy": 0.027786297234762843,
+    "nvec": 0.027786297234911175,
+    "eps": 0.0,
+    "g": 0.02778629723657722,
+    "theta": 0.0
+   },
+   "edge_dissip": {
+    "xy": 0.027786297234762843,
+    "nvec": 0.027786297234911175,
+    "eps": 0.0,
+    "g": 0.02778629723657722,
+    "theta": 0.0
+   },
+   "energy": {
+    "xy": 0.02778629723598997,
+    "nvec": 0.027786297234760258,
+    "eps": 3.1578005388018206e-06,
+    "g": 0.0,
+    "theta": 0.05935180893944794
+   }
+  },
+  "expected_to_break": {
+   "dissip": [
+    "xy",
+    "nvec",
+    "g"
+   ],
+   "edge_dissip": [
+    "xy",
+    "nvec",
+    "g"
+   ],
+   "energy": [
+    "xy",
+    "nvec",
+    "eps",
+    "theta"
+   ]
+  },
+  "pass": true
+ },
+ "_meta": {
+  "n_realizations": 200,
+  "n_grains": 31580,
+  "n_edges": 86114,
+  "realization_ids": [
+   146,
+   267,
+   397,
+   738,
+   810,
+   1095,
+   1351,
+   1607,
+   1918,
+   2226,
+   2244,
+   2319,
+   2410,
+   2710,
+   3438,
+   3506,
+   3680,
+   3734,
+   3748,
+   3911,
+   3945,
+   4181,
+   4271,
+   4952,
+   5486,
+   5674,
+   5841,
+   6286,
+   6319,
+   7041,
+   7051,
+   8217,
+   8263,
+   8801,
+   9380,
+   9465,
+   9516,
+   10895,
+   11135,
+   11155,
+   11558,
+   12301,
+   12375,
+   12817,
+   12974,
+   13339,
+   13724,
+   14472,
+   14562,
+   14868,
+   15115,
+   15501,
+   15701,
+   16039,
+   16550,
+   16604,
+   17206,
+   17466,
+   17748,
+   17924,
+   18161,
+   18280,
+   18438,
+   18495,
+   18751,
+   19089,
+   19113,
+   19255,
+   19259,
+   19768,
+   19776,
+   20078,
+   20323,
+   20411,
+   20681,
+   20808,
+   20884,
+   20956,
+   21167,
+   21879,
+   22212,
+   22581,
+   22779,
+   23463,
+   23591,
+   23909,
+   24570,
+   24645,
+   24760,
+   24807,
+   24931,
+   25241,
+   25714,
+   25744,
+   25791,
+   26092,
+   26227,
+   26531,
+   26594,
+   27140,
+   27356,
+   28081,
+   28128,
+   28273,
+   28430,
+   28647,
+   29168,
+   29563,
+   29872,
+   30093,
+   30574,
+   30599,
+   30649,
+   30744,
+   30889,
+   30938,
+   31316,
+   31526,
+   31529,
+   31717,
+   32567,
+   32600,
+   32804,
+   32842,
+   32955,
+   32971,
+   33404,
+   33550,
+   34275,
+   34530,
+   34860,
+   34975,
+   35006,
+   35083,
+   35128,
+   35312,
+   35361,
+   35869,
+   36118,
+   36883,
+   37105,
+   37121,
+   37147,
+   37174,
+   37281,
+   37548,
+   37593,
+   38532,
+   38704,
+   38734,
+   39034,
+   39209,
+   39451,
+   39614,
+   40658,
+   40760,
+   40864,
+   40941,
+   41066,
+   41089,
+   41188,
+   41237,
+   41644,
+   41967,
+   42173,
+   42688,
+   42742,
+   43006,
+   43092,
+   43521,
+   43614,
+   43788,
+   43907,
+   44070,
+   44216,
+   44374,
+   44385,
+   45425,
+   45629,
+   45650,
+   45664,
+   45804,
+   46022,
+   46321,
+   46362,
+   46457,
+   46516,
+   46718,
+   46928,
+   47085,
+   47202,
+   47685,
+   47690,
+   47778,
+   47937,
+   48430,
+   48558,
+   48845,
+   48937,
+   49173
+  ]
+ }
+}

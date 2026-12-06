@@ -1,0 +1,18 @@
+# Data-efficiency arm (5% of training realizations, deterministic subset
+# shared by every arm via TRAIN_FRAC_SEED; val/test untouched): invariant gradient-frame interface EdgeMPNN.
+# One point of the accuracy-vs-training-set-size curve.
+run_name: interface-mpnn-h128-l5-frac05
+target: edge_dissip
+model: edge_mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+ablate_orientation: false
+ablate_boundary: false
+train_frac: 0.05

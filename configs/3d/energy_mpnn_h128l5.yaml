@@ -1,0 +1,13 @@
+# 3D energy MPNN — lab frame (default: raw Voigt strain globals, M = ccᵀ nodes).
+target: energy
+dataset: "3d"
+model: mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0

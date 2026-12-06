@@ -1,0 +1,17 @@
+# P2 — parity trunk on the unchanged thermal feature set. Rotation is already
+# exact from the gradient-frame features; the parity grading closes the sinψ
+# pseudoscalar mirror leak (1.5% of MSE in the published model) structurally,
+# at ~1x. Reference: dissip-mpnn-h128-l5, within-R² 0.99925, MSE 6.53e-4.
+run_name: dissip-mpnn-h128-l5-parity
+target: dissip
+model: parity_mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+parity: true

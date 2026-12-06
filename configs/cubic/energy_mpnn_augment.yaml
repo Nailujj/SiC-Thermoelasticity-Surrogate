@@ -1,0 +1,17 @@
+# Rotation-augmented arm: identical to energy-mpnn-h128-l5, but every epoch every
+# realization gets an independent random O(2) element (uniform rotation +
+# coin-flip mirror) via the audited group action (poly/train.py `augment`).
+# The learned-invariance competitor to building the symmetry in.
+run_name: energy-mpnn-h128-l5-augment
+target: energy
+model: mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+augment: true

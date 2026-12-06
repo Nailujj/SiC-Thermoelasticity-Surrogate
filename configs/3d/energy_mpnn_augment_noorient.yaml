@@ -1,0 +1,18 @@
+# 3D energy MPNN, orientation ablation of the stage-2 winner (lab + O(3)
+# augmentation): every orientation column dropped by name (M = ccᵀ nodes,
+# (ci·cj)² edges) — quantifies how much of the 3D graph gain is
+# orientation-mediated (cubic: ablation collapsed density within-R² to 0).
+target: energy
+dataset: "3d"
+model: mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+augment: true
+ablate_orientation: true

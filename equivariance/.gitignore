@@ -1,0 +1,4 @@
+# derived, regenerable (equiv_rungs.py ~2 min; equiv_sweep.py ~28 min)
+results/frozen.pkl
+results/sweep_arrays.npz
+results/*.log

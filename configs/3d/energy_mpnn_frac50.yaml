@@ -1,0 +1,14 @@
+# 3D energy data-efficiency grid (3d_plan.md stage 4):  frac50
+target: energy
+dataset: "3d"
+model: mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+train_frac: 0.50

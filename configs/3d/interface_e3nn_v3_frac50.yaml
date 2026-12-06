@@ -1,0 +1,29 @@
+# 3D edge_dissip — equivariant trunk design v3 (poly/models/e3nn_v3.py, poly/models/e3nn_v3.py):
+# the fair equivariant baseline. lr 1e-3 from the validation-only LR sweep
+# (2026-10-12: flat 3e-4..3e-3, fastest at 1e-3); everything else is the
+# shared training rule. Natural-parity hidden irreps, all v3 changes on.
+# 50% data-efficiency rung (same nested subset as the other arms).
+target: edge_dissip
+dataset: "3d"
+model: edge_e3nn_v3
+hidden: 128
+layers: 5
+radial_hidden: 64
+irreps_hidden: "128x0e+32x1o+16x2e"
+self_tp: true
+receiver_msgs: true
+readout_tp: true
+edge_inv: true
+residual: true
+norm: "rms"
+n_mis: 16
+k_inv: 32
+lr: 1.0e-3
+warmup_epochs: 0
+weight_decay: 1.0e-4
+batch_nodes: 25000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+train_frac: 0.50

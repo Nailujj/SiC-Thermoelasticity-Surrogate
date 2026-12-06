@@ -1,0 +1,17 @@
+case_id,task,n,mean_error_pct
+energy-mpnn-h128-l5,2D_C,4945,0.4746724049202172
+energy-mpnn-h128-l5-augment,2D_C,4945,0.43440903644844003
+energy-mpnn-h128-l5-canon-so2,2D_C,4945,0.4179017709084464
+energy-mpnn-h128-l5-canon-parity,2D_C,4945,0.3627873251384953
+cubic-conductivity-mpnn-h128-l5-labframe,2D_K,4945,0.6176587711953181
+cubic-conductivity-mpnn-h128-l5-labframe-augment,2D_K,4945,0.7546335678474958
+cubic-conductivity-mpnn-h128-l5-invariant,2D_K,4945,0.4083460340602298
+cubic-conductivity-mpnn-h128-l5-parity,2D_K,4945,0.4100831831496493
+3d-energy-mpnn-h128-l5,3D_C,2047,1.381445768895007
+3d-energy-mpnn-h128-l5-augment,3D_C,2047,0.7383893618163351
+3d-energy-mpnn-h128-l5-canon,3D_C,2047,0.19324490814398174
+3d-energy-e3nnv3-l5,3D_C,2047,0.07151019743859004
+3d-conductivity-mpnn-h128-l5-labframe,3D_K,2047,0.7235958357267276
+3d-conductivity-mpnn-h128-l5-labframe-augment,3D_K,2047,0.6713978215604751
+3d-conductivity-mpnn-h128-l5-invariant,3D_K,2047,0.2662950861398305
+3d-conductivity-e3nnv3-l5,3D_K,2047,0.11416413829502621

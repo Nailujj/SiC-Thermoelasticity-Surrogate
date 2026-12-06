@@ -1,0 +1,22 @@
+# P1 — the Stage-5 deliverable at 1x: canonical (strain-frame) features give
+# exact SO(2); the parity-graded trunk (even/odd channel split, Z2 algebra per
+# layer, even-only readout) gives exact mirror-evenness in ONE forward pass —
+# no Reynolds averaging. Verified pre-training: rotation 0.00e+00 and mirror
+# 0.00e+00 on an untrained net; runtime 1.30x eager / 1.09x compiled vs the
+# plain trunk (0.82x vs the eager deployment baseline).
+# References (held-out): arm B (canon-so2, 1x incumbent) densW 0.9664; published
+# lab-frame model densW 0.9580.
+run_name: energy-mpnn-h128-l5-canon-parity
+target: energy
+model: parity_mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+canonical: true
+parity: true

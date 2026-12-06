@@ -1,0 +1,19 @@
+# Lab-frame control arm for the dissipation ladder: identical architecture and
+# delta baseline as dissip-mpnn-h128-l5, but the thermal directions enter as
+# raw lab-frame components (gx, gy globals; ux, uy, nx, ny edges) instead of
+# the gradient-frame projections (cosψ, sinψ, n̂·ĝ) — same information, the
+# rotation invariance must be learned. The thermal analogue of the energy
+# ladder's lab-frame rung; prices what the gradient frame buys.
+run_name: dissip-mpnn-h128-l5-labframe
+target: dissip
+model: mpnn
+hidden: 128
+layers: 5
+lr: 3.0e-4
+weight_decay: 1.0e-4
+batch_nodes: 50000
+patience: 30
+lr_patience: 10
+min_lr: 1.0e-5
+seed: 0
+labframe: true

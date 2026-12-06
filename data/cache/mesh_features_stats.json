@@ -1,0 +1,10 @@
+{
+  "n_realizations": 49418,
+  "blen_min_m": 9.99999999392329e-13,
+  "blen_max_m": 9.515772495187819e-06,
+  "nseg_min": 1,
+  "perim_mean_m": 3.1029602689568237e-06,
+  "boundary_grain_fraction": 0.2550655913941869,
+  "bnd_sum_rel_spread": 1.9817010735129896e-16,
+  "source": "regenerated meshes (see README, Mesh artifacts)"
+}
