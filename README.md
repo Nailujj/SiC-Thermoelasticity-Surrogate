@@ -6,6 +6,8 @@ grain and per grain boundary, the elastic energy and the thermal dissipation
 of a specimen under a prescribed strain and temperature gradient, and from
 these the effective stiffness and conductivity tensors follow.
 
+![Overview](paper/figs/fig_overview.png)
+
 Two datasets, one evaluation protocol:
 
 | dataset | microstructure | crystal | size |
