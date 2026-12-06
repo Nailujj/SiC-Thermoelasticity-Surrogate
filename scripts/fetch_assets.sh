@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Download and unpack the datasets (Zenodo) or the trained models (GitHub
-# release) into the places the code expects. Run from the repository root.
+# release) into the places the code expects. Needs curl only. Run from the
+# repository root.
 #
 #   scripts/fetch_assets.sh data     # caches, raw tables, DNS reference tensors
 #   scripts/fetch_assets.sh models   # checkpoints of all strategies and fractions
@@ -36,10 +37,13 @@ data)
     ;;
 models)
     mkdir -p checkpoints
-    gh release download "$GH_RELEASE" --repo "$GH_REPO" -D "$TMP" --clobber
-    (cd "$TMP" && sha256sum -c SHA256SUMS)
-    tar -xzf "$TMP/checkpoints-cubic.tar.gz" -C checkpoints      # checkpoints/cubic/
-    tar -xzf "$TMP/checkpoints-3d.tar.gz"    -C checkpoints      # checkpoints/3d/
+    for f in SHA256SUMS checkpoints-cubic.tar.gz checkpoints-3d.tar.gz; do
+        [ -f "$TMP/models-$f" ] || curl -L --fail -o "$TMP/models-$f" \
+            "https://github.com/${GH_REPO}/releases/download/${GH_RELEASE}/${f}"
+    done
+    (cd "$TMP" && sed -E 's|^([0-9a-f]+) +|\1  models-|' models-SHA256SUMS | sha256sum -c -)
+    tar -xzf "$TMP/models-checkpoints-cubic.tar.gz" -C checkpoints   # checkpoints/cubic/
+    tar -xzf "$TMP/models-checkpoints-3d.tar.gz"    -C checkpoints   # checkpoints/3d/
     ;;
 *)
     echo "usage: $0 {data|models}" >&2
