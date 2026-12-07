@@ -1,7 +1,7 @@
 name: Deploy supplement to GitHub Pages
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths: [supplement/**]
   workflow_dispatch:
 permissions:
