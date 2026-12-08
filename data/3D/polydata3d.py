@@ -426,16 +426,25 @@ def _mf_worker(task):
 
         with tempfile.TemporaryDirectory(dir=_MF_CFG.get("tmp")) as td:
             td = Path(td)
-            dom = sd.build_domain_string("cube", _MF_CFG["size"])
-            tess = sd.generate_tessellation(_MF_CFG["neper"], td, int(ngrains),
-                                            int(seed), dom, _MF_CFG["morpho"])
-            geo = sd.regularize_and_export_geo(_MF_CFG["neper"], td, tess,
-                                               _MF_CFG["rsel"], True)
-            _, clmax = sd.auto_element_size(int(ngrains), "cube",
-                                            _MF_CFG["size"], _MF_CFG["size_factor"])
             msh = td / "poly_reg.msh"
-            sd.run_gmsh(_MF_CFG["gmsh"], geo, msh, rcl=_MF_CFG["rcl"],
-                        clmin=clmax / sd.CLMIN_DIVISOR, clmax=clmax)
+            if _MF_CFG.get("meshes_dir"):
+                # stored mesh (meshes/<r//1000>/r<r>.msh.gz, as released)
+                import gzip
+                import shutil
+                src = (Path(_MF_CFG["meshes_dir"]) / "meshes" / f"{r // 1000:03d}"
+                       / f"r{r:06d}.msh.gz")
+                with gzip.open(src, "rb") as g, open(msh, "wb") as f:
+                    shutil.copyfileobj(g, f)
+            else:
+                dom = sd.build_domain_string("cube", _MF_CFG["size"])
+                tess = sd.generate_tessellation(_MF_CFG["neper"], td, int(ngrains),
+                                                int(seed), dom, _MF_CFG["morpho"])
+                geo = sd.regularize_and_export_geo(_MF_CFG["neper"], td, tess,
+                                                   _MF_CFG["rsel"], True)
+                _, clmax = sd.auto_element_size(int(ngrains), "cube",
+                                                _MF_CFG["size"], _MF_CFG["size_factor"])
+                sd.run_gmsh(_MF_CFG["gmsh"], geo, msh, rcl=_MF_CFG["rcl"],
+                            clmin=clmax / sd.CLMIN_DIVISOR, clmax=clmax)
             yaml_mesh = td / "poly.mesh.yaml"
             sd.convert_msh_to_yaml(Path(_MF_CFG["converter"]), msh, yaml_mesh)
             _, nodes, elems, n_reg = mesh_analysis.read_polycrystal_mesh(yaml_mesh)
@@ -453,8 +462,11 @@ def build_mesh_features_3d(cache_dir="cache", neper=None, gmsh="gmsh",
                            converter=None, workers=56, tmp=None,
                            morpho="voronoi", rsel=0.5, rcl=1.0,
                            size="1e-5,1e-5,1e-5", size_factor=0.55,
-                           limit=None, verbose=True):
-    """Regenerate every mesh, measure it, append the arrays to the cache.
+                           limit=None, verbose=True, meshes_dir=None):
+    """Measure every mesh and append the arrays to the cache.
+
+    With `meshes_dir` the released meshes are read (data/3D/meshes/); without
+    it every mesh is regenerated from (seed, ngrains) with Neper and Gmsh.
 
     Refuses to write unless EVERY realization succeeded and reproduced its
     cached edge list exactly — a partial set of mesh features silently
@@ -473,7 +485,7 @@ def build_mesh_features_3d(cache_dir="cache", neper=None, gmsh="gmsh",
 
     cfg = dict(neper=neper, gmsh=gmsh, converter=str(converter), tmp=tmp,
                morpho=morpho, rsel=rsel, rcl=rcl, size=size,
-               size_factor=size_factor)
+               size_factor=size_factor, meshes_dir=meshes_dir)
 
     E = int(c.edge_offsets[n_real])
     G = int(c.node_offsets[n_real])
@@ -537,7 +549,7 @@ def build_mesh_features_3d(cache_dir="cache", neper=None, gmsh="gmsh",
         "boundary_grain_fraction": float((bnd_area > 0).mean()),
         "interface_flatness_max": flatness_max,
         "domain_area_rel_err_max": bnd_rel_max,
-        "source": "meshes regenerated from (seed, ngrains); see the development notes",
+        "source": ("released meshes" if meshes_dir else "meshes regenerated from (seed, ngrains)"),
     }
     (dst / "mesh_features_stats.json").write_text(json.dumps(stats, indent=2))
     if verbose:
@@ -563,9 +575,13 @@ if __name__ == "__main__":
     b.add_argument("src_dir", nargs="?", default="training_data")
     b.add_argument("cache_dir", nargs="?", default="cache")
     mf = sp.add_parser("mesh-features",
-                       help="regenerate meshes -> boundary-geometry arrays")
+                       help="meshes -> boundary-geometry arrays")
     mf.add_argument("cache_dir", nargs="?", default="cache")
-    mf.add_argument("--neper", required=True)
+    mf.add_argument("--neper", default=None,
+                    help="Neper binary; needed only without --meshes-dir")
+    mf.add_argument("--meshes-dir", default=None,
+                    help="read the released meshes from this directory "
+                         "(data/3D/meshes) instead of regenerating them")
     mf.add_argument("--gmsh", default="gmsh")
     mf.add_argument("--mesh-converter", required=True)
     mf.add_argument("--workers", type=int, default=56)
@@ -580,6 +596,7 @@ if __name__ == "__main__":
         print(json.dumps(build_cache_3d(args.src_dir, args.cache_dir), indent=2))
     elif args.cmd == "mesh-features":
         build_mesh_features_3d(args.cache_dir, neper=args.neper, gmsh=args.gmsh,
+                               meshes_dir=args.meshes_dir,
                                converter=args.mesh_converter,
                                workers=args.workers, tmp=args.tmp,
                                limit=args.limit)

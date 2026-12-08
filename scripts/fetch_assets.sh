@@ -3,7 +3,7 @@
 # release) into the places the code expects. Needs curl only. Run from the
 # repository root.
 #
-#   scripts/fetch_assets.sh data     # caches, raw tables, DNS reference tensors
+#   scripts/fetch_assets.sh data     # caches, raw tables, meshes, DNS reference tensors
 #   scripts/fetch_assets.sh models   # checkpoints of all strategies and fractions
 #
 # Every archive is checked against SHA256SUMS before it is unpacked.
@@ -24,13 +24,15 @@ fetch_zenodo() {                            # file name -> $TMP/<file>
 
 case "${1:-}" in
 data)
-    for f in SHA256SUMS data2d-raw.tar.gz data3d-raw.tar.gz \
+    for f in SHA256SUMS data2d-raw.tar.gz data2d-meshes.tar.gz data3d-raw.tar.gz data3d-meshes.tar.gz \
              data2d-cache.tar.gz data3d-cache.tar.gz tensors-references.tar.gz; do
         fetch_zenodo "$f"
     done
     (cd "$TMP" && sha256sum -c SHA256SUMS)
-    tar -xzf "$TMP/data2d-raw.tar.gz"          -C data          # data/*.csv, data/meshes/
+    tar -xzf "$TMP/data2d-raw.tar.gz"          -C data          # data/*.csv
+    tar -xzf "$TMP/data2d-meshes.tar.gz"       -C data          # data/meshes/ (all 49,418 meshes)
     tar -xzf "$TMP/data3d-raw.tar.gz"          -C data/3D       # data/3D/training_data/
+    tar -xzf "$TMP/data3d-meshes.tar.gz"       -C data/3D       # data/3D/meshes/ (all 9,987 meshes)
     tar -xzf "$TMP/data2d-cache.tar.gz"        -C data          # data/cache/
     tar -xzf "$TMP/data3d-cache.tar.gz"        -C data/3D       # data/3D/cache/
     tar -xzf "$TMP/tensors-references.tar.gz"  -C data/tensors  # data/tensors/{2d,3d}/*.tar.gz

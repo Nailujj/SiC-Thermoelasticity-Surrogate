@@ -280,6 +280,10 @@ storing (the 2D set keeps its meshes; 330M tetrahedra is a different
 proposition):
 
 ```bash
+# from the released meshes (data/3D/meshes/, no Neper or Gmsh needed)
+python3 polydata3d.py mesh-features cache --meshes-dir meshes \
+    --mesh-converter ../meshgen/mesh_converters.py
+# or regenerating every mesh from (seed, ngrains)
 python3 polydata3d.py mesh-features cache \
     --neper <neper> --gmsh <gmsh> \
     --mesh-converter ../meshgen/mesh_converters.py --workers 56
