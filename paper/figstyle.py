@@ -34,15 +34,15 @@ ARM = {
 }
 ARM_LABEL = {
     "baseline": "mean-field",
-    "lab": "lab frame",
-    "augment": "lab frame + augmentation",
-    "invariant": "invariant frame",
-    "parity": "parity GNN",
-    "e3nn": "equivariant GNN",
+    "lab": "Lab frame",
+    "augment": "Lab frame + augmentation",
+    "invariant": "Invariant frame",
+    "parity": "Parity GNN",
+    "e3nn": "Equivariant GNN",
 }
 TARGET_LABEL = {
-    "dissip": r"$\Phi_i$  thermal dissipation",
-    "energy": r"$\Psi_i/|\Omega_i|$  elastic energy density",
+    "dissip": r"$\Phi_i$  Thermal dissipation",
+    "energy": r"$\Psi_i/|\Omega_i|$  Elastic energy density",
     "interface": r"$\Pi_{ij}$  Kapitza dissipation",
 }
 TARGETS = ["dissip", "interface", "energy"]      # the two dissipations side by side

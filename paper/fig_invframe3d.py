@@ -185,34 +185,34 @@ def render(sc, elastic):
         H, pw, xs, y_top, y_leg, dx = 2.7, 0.31, (0.0, 0.385, 0.695), 0.78, (0.07,), 0.005
         panels = (
             (sc.lab, "Laboratory frame",
-             r"fixed basis $x,y,z$",
-             r"under a rotation: all components change",
-             r"dots: components $c_{i,x},\ c_{i,y},\ c_{i,z}$"),
+             r"Fixed basis $x,y,z$",
+             r"Under a rotation: all components change",
+             r"Dots: components $c_{i,x},\ c_{i,y},\ c_{i,z}$"),
             (lambda ax: sc.inv(ax, "thermal"), "Invariant frame, thermal targets",
              r"$\mathcal{F}_{ij}=\{\hat{\mathbf{g}},\hat{\mathbf{u}}_{ij},\hat{\mathbf{n}}_{ij}\}$",
-             r"under a rotation: nothing changes",
-             r"dots: $\mathbf{c}_i\!\cdot\!\hat{\mathbf{g}},\ \mathbf{c}_i\!\cdot\!\hat{\mathbf{u}}_{ij},\ "
+             r"Under a rotation: nothing changes",
+             r"Dots: $\mathbf{c}_i\!\cdot\!\hat{\mathbf{g}},\ \mathbf{c}_i\!\cdot\!\hat{\mathbf{u}}_{ij},\ "
              r"\mathbf{c}_i\!\cdot\!\hat{\mathbf{n}}_{ij}$"),
             (lambda ax: sc.inv(ax, "elastic"), "Invariant frame, elastic energy",
              r"$\mathcal{F}_{ij}=\{\hat{\mathbf{u}}_{ij},\hat{\mathbf{n}}_{ij},"
              r"\hat{\mathbf{u}}_{ij}\!\times\!\hat{\mathbf{n}}_{ij}\}$",
-             r"under a rotation: nothing changes",
-             r"dots: $\mathbf{c}_i\!\cdot\!\hat{\mathbf{u}}_{ij},\ \mathbf{c}_i\!\cdot\!\hat{\mathbf{n}}_{ij},\ "
+             r"Under a rotation: nothing changes",
+             r"Dots: $\mathbf{c}_i\!\cdot\!\hat{\mathbf{u}}_{ij},\ \mathbf{c}_i\!\cdot\!\hat{\mathbf{n}}_{ij},\ "
              r"\mathbf{c}_i\!\cdot\!(\hat{\mathbf{u}}_{ij}\!\times\!\hat{\mathbf{n}}_{ij})$"),
         )
     else:
         H, pw, xs, y_top, y_leg, dx = 3.4, 0.44, (0.03, 0.53), 0.86, (0.075, 0.03), 0.01
         panels = (
             (sc.lab, r"Laboratory frame: components of $\mathbf{c}_i$ in the fixed basis $x,y,z$",
-             r"specimen and loading rotated by $\mathbf{R}$:",
+             r"Specimen and loading rotated by $\mathbf{R}$:",
              r"$x,y,z$ stay, every component changes",
-             r"dots: orthogonal projections of $\mathbf{c}_i$ onto $x,y,z$,",
+             r"Dots: orthogonal projections of $\mathbf{c}_i$ onto $x,y,z$,",
              r"i.e. its components $c_{i,x},\ c_{i,y},\ c_{i,z}$"),
             (lambda ax: sc.inv(ax, "thermal"), r"Invariant frame: contractions of $\mathbf{c}_i$ with "
              r"$\mathcal{F}_{ij}=\{\hat{\mathbf{g}},\hat{\mathbf{u}}_{ij},\hat{\mathbf{n}}_{ij}\}$",
-             r"specimen and loading rotated by $\mathbf{R}$:",
+             r"Specimen and loading rotated by $\mathbf{R}$:",
              r"$\mathcal{F}_{ij}$ turns with it, nothing changes",
-             r"dots: orthogonal projections of $\mathbf{c}_i$ onto "
+             r"Dots: orthogonal projections of $\mathbf{c}_i$ onto "
              r"$\hat{\mathbf{g}},\hat{\mathbf{u}}_{ij},\hat{\mathbf{n}}_{ij}$,",
              r"i.e. the contractions $\mathbf{c}_i\!\cdot\!\hat{\mathbf{g}},\ "
              r"\mathbf{c}_i\!\cdot\!\hat{\mathbf{u}}_{ij},\ \mathbf{c}_i\!\cdot\!\hat{\mathbf{n}}_{ij}$"),

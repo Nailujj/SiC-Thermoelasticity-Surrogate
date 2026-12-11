@@ -32,10 +32,10 @@ def stages(ds, target):
     A = D[ds][target]["arms"]
     mf = next(e for e in L if e["name"].startswith("mean-field"))
     floor = L[-1]
-    out = [("mean-field", "baseline", r2(mf, target)), ("linear floor", "baseline", r2(floor, target))]
+    out = [("Mean-field", "baseline", r2(mf, target)), ("Linear floor", "baseline", r2(floor, target))]
     inv_key = "canonical" if target == "energy" else "invariant"
-    short = {"lab": "lab frame", "augment": "lab + augm.", "invariant": "invariant frame",
-             "parity": "parity GNN", "e3nn": "equiv. GNN"}
+    short = {"lab": "Lab frame", "augment": "Lab + augm.", "invariant": "Invariant frame",
+             "parity": "Parity GNN", "e3nn": "Equiv. GNN"}
     arms = [("lab", "lab"), ("augment", "augment"), (inv_key, "invariant")]
     arms += [("parity", "parity")] if ds == "cubic" else [("e3nn", "e3nn")]
     for k, col in arms:

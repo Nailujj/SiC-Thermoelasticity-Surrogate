@@ -25,20 +25,20 @@ D = pd.read_csv(HERE.parent / "results" / "tensors" / "mean_relative_frobenius.c
 # strategy order per dataset: (label, colour key, case id for C, case id for K)
 ROWS = {
     "2D": ("(a) 2D cubic SiC", [
-        ("lab frame", "lab", "energy-mpnn-h128-l5", "cubic-conductivity-mpnn-h128-l5-labframe"),
-        ("lab + augm.", "augment", "energy-mpnn-h128-l5-augment", "cubic-conductivity-mpnn-h128-l5-labframe-augment"),
-        ("invariant frame", "invariant", "energy-mpnn-h128-l5-canon-so2", "cubic-conductivity-mpnn-h128-l5-invariant"),
-        ("parity GNN", "parity", "energy-mpnn-h128-l5-canon-parity", "cubic-conductivity-mpnn-h128-l5-parity"),
+        ("Lab frame", "lab", "energy-mpnn-h128-l5", "cubic-conductivity-mpnn-h128-l5-labframe"),
+        ("Lab + augm.", "augment", "energy-mpnn-h128-l5-augment", "cubic-conductivity-mpnn-h128-l5-labframe-augment"),
+        ("Invariant frame", "invariant", "energy-mpnn-h128-l5-canon-so2", "cubic-conductivity-mpnn-h128-l5-invariant"),
+        ("Parity GNN", "parity", "energy-mpnn-h128-l5-canon-parity", "cubic-conductivity-mpnn-h128-l5-parity"),
     ]),
     "3D": ("(b) 3D hexagonal SiC", [
-        ("lab frame", "lab", "3d-energy-mpnn-h128-l5", "3d-conductivity-mpnn-h128-l5-labframe"),
-        ("lab + augm.", "augment", "3d-energy-mpnn-h128-l5-augment", "3d-conductivity-mpnn-h128-l5-labframe-augment"),
-        ("invariant frame", "invariant", "3d-energy-mpnn-h128-l5-canon", "3d-conductivity-mpnn-h128-l5-invariant"),
-        ("equiv. GNN", "e3nn", "3d-energy-e3nnv3-l5", "3d-conductivity-e3nnv3-l5"),
+        ("Lab frame", "lab", "3d-energy-mpnn-h128-l5", "3d-conductivity-mpnn-h128-l5-labframe"),
+        ("Lab + augm.", "augment", "3d-energy-mpnn-h128-l5-augment", "3d-conductivity-mpnn-h128-l5-labframe-augment"),
+        ("Invariant frame", "invariant", "3d-energy-mpnn-h128-l5-canon", "3d-conductivity-mpnn-h128-l5-invariant"),
+        ("Equiv. GNN", "e3nn", "3d-energy-e3nnv3-l5", "3d-conductivity-e3nnv3-l5"),
     ]),
 }
-SERIES = [("C", r"$\mathbb{C}^{\mathrm{eff}}$ stiffness", "#2e6db4", 2),
-          ("K", r"$\mathbb{K}^{\mathrm{eff}}$ conductivity", "#c0392b", 3)]
+SERIES = [("C", r"$\mathbb{C}^{\mathrm{eff}}$ Stiffness", "#2e6db4", 2),
+          ("K", r"$\mathbb{K}^{\mathrm{eff}}$ Conductivity", "#c0392b", 3)]
 MARKER = {"lab": "o", "augment": "s", "invariant": "^", "parity": "D", "e3nn": "D"}
 
 
@@ -59,7 +59,7 @@ def main():
         ax.set_xticklabels([r[0] for r in rows], rotation=30, ha="right", fontsize=6.8)
         ax.tick_params(axis="x", length=0)
         ax.set_title(title, loc="left", pad=6)
-    axes[0].set_ylabel("mean relative Frobenius error [%]")
+    axes[0].set_ylabel("Mean relative Frobenius error [%]")
     handles = [Line2D([], [], color=c, lw=1.2, label=lab) for _, lab, c, _ in SERIES]
     fig.legend(handles=handles, loc="lower center", ncol=2, bbox_to_anchor=(0.54, 0.01), handlelength=2.2)
     for ext in ("pdf", "png"):

@@ -94,14 +94,14 @@ def main():
         ax2.grid(False, axis="x")
         ax.set_xlim(-0.5, 1.5)
         if c == 0:
-            ax.set_ylabel("test MSE / lab-frame MSE")
-            ax2.set_ylabel("prediction change\n/ test MSE", linespacing=1.1)
+            ax.set_ylabel("Test MSE / lab-frame MSE")
+            ax2.set_ylabel("Prediction change\n/ test MSE", linespacing=1.1)
     # legend
     handles = [plt.Rectangle((0, 0), 1, 1, color=ARM[k], lw=0) for k in ("lab", "augment", "invariant", "parity", "e3nn")]
     names = [ARM_LABEL[k] for k in ("lab", "augment", "invariant", "parity", "e3nn")]
     handles += [plt.Line2D([], [], marker="o", color=INK2, lw=0, ms=4.5),
                 plt.Line2D([], [], marker="o", markerfacecolor="white", markeredgecolor=INK2, lw=0, ms=4.8)]
-    names += ["rotation", "reflection"]
+    names += ["Rotation", "Reflection"]
     fig.legend(handles, names, loc="lower center", ncol=7, bbox_to_anchor=(0.5, 0.0),
                handlelength=1.2, columnspacing=1.2)
     for ext in ("pdf", "png"):

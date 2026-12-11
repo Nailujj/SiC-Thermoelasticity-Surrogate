@@ -55,7 +55,7 @@ def main():
             if r == 0:
                 ax.set_title(TARGET_LABEL[t], loc="left", pad=5)
             if r == 1:
-                ax.set_xlabel("training realizations [%]")
+                ax.set_xlabel("Training samples [%]")
             if c == 0:
                 ax.set_ylabel(r"$1 - R^2_{\mathrm{within}}$")
                 fig.text(0.012, ax.get_position().y0 + ax.get_position().height / 2, dsname,
