@@ -26,7 +26,7 @@ boundary dissipation) and at 5, 15, 50 and 100 % of the training data.
 |---|---|
 | code, configs, tests, figure scripts | this repository |
 | result tables, per-run metrics, timing, tensor errors | `results/` in this repository |
-| datasets: raw solver tables, caches, DNS reference tensors | Zenodo, DOI: *to be added* |
+| datasets: raw solver tables, meshes, caches, DNS reference tensors | Zenodo, [doi:10.5281/zenodo.25105090](https://doi.org/10.5281/zenodo.25105090) |
 | trained checkpoints, all strategies and data fractions | GitHub release `models-v1` of this repository |
 
 ## Setup
@@ -137,4 +137,4 @@ supplement/      interactive 3D viewer, deployed to GitHub Pages by .github/work
 
 ## License
 
-Code: MIT (see `LICENSE`). Datasets on Zenodo: CC BY 4.0.
+Code: MIT (see `LICENSE`). Datasets on Zenodo ([doi:10.5281/zenodo.25105090](https://doi.org/10.5281/zenodo.25105090)): CC BY 4.0.

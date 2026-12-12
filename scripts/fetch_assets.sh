@@ -9,7 +9,7 @@
 # Every archive is checked against SHA256SUMS before it is unpacked.
 set -euo pipefail
 
-ZENODO_RECORD="TODO"                       # numeric Zenodo record id
+ZENODO_RECORD="25105090"                   # https://doi.org/10.5281/zenodo.25105090
 ZENODO_URL="https://zenodo.org/records/${ZENODO_RECORD}/files"
 GH_REPO="Nailujj/SiC-Thermoelasticity-Surrogate"
 GH_RELEASE="models-v1"
