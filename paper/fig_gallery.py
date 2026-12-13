@@ -9,7 +9,8 @@ equivariant GNN in 3D.
     interior is covered by the parity plots and the interactive supplement.
 
 Run from the repo root:  .venv/bin/python paper/fig_gallery.py
-Writes paper/fig_gallery2d.{pdf,png} and paper/fig_gallery3d.{pdf,png}.
+Writes paper/figs/fig_gallery2d.{pdf,png} and paper/figs/fig_gallery3d.{pdf,png}
+(both in the supplement; the main-text interface figure is fig_results_interface.py).
 """
 from __future__ import annotations
 
@@ -27,7 +28,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from matplotlib.collections import LineCollection, PolyCollection  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap, Normalize, TwoSlopeNorm  # noqa: E402
-from matplotlib.patches import Rectangle  # noqa: E402
+from matplotlib.patches import Circle, Rectangle  # noqa: E402
 
 import fig_overview as fo  # noqa: E402
 import plot_sample_3d as p3  # noqa: E402
@@ -95,18 +96,38 @@ def cbar(fig, rect, cmap, norm, label):
     cax.set_title(label, fontsize=6.6, color=INK2, pad=2)
 
 
+def gradient_arrow(ax, g, L=10.0):
+    """Direction of the applied temperature gradient, top-right corner."""
+    d = np.asarray(g, float)
+    d = d / np.linalg.norm(d)
+    c = np.array([0.84 * L, 0.84 * L])
+    ax.add_patch(Circle(c, 0.105 * L, fc=(1, 1, 1, 0.88), ec="none", zorder=15))
+    fo.arrow(ax, c - 0.07 * L * d, c + 0.07 * L * d, color=INK, lw=0.9, ms=7, zorder=16)
+    perp = np.array([-d[1], d[0]])
+    lab = c + 0.055 * L * perp
+    ax.text(lab[0], lab[1], r"$\mathbf{g}$", ha="center", va="center", fontsize=7.5,
+            color=INK, zorder=17)
+
+
 # ---------------------------------------------------------------- 2D
-def gallery2d():
+def gallery2d(targets=TARGETS, name="fig_gallery2d"):
+    """Rows = targets (three rows by default; a single-row variant is supported)."""
     sp = fo.Spec2D()
     c = dataio.load_cache()
     F = fields(c, RES2, RUNS2, R2D, sp.area)
-    W, H = 7.2, 8.0
-    fig = plt.figure(figsize=(W, H))
+    g = np.asarray(c.inputs[R2D])[4:6]
+    W = 7.2
     pw = 0.27
-    ph = pw * W / H
     xs = [0.07, 0.37, 0.67]
-    ys = [0.715, 0.385, 0.055]
-    for row, t in enumerate(TARGETS):
+    if len(targets) == 3:
+        H = 8.0
+        ys = [0.715, 0.385, 0.055]
+    else:
+        H = 2.8
+        ys = [0.17]
+    ph = pw * W / H
+    fig = plt.figure(figsize=(W, H))
+    for row, t in enumerate(targets):
         y, yh = F[t]
         nf, ne = norms(y, yh)
         for col, (vals, nm, cmap) in enumerate([(y, nf, FIELD), (yh, nf, FIELD), (yh - y, ne, ERR)]):
@@ -125,14 +146,16 @@ def gallery2d():
                 face = cmap(nm(vals))[sp.tri_mat]
                 sp.fill(ax, face, bound_lw=0.3)
             sp.frame(ax)
+            if t != "energy":
+                gradient_arrow(ax, g, sp.L)
             if row == 0:
                 ax.set_title(["FEM", "surrogate", "error (surrogate − FEM)"][col], pad=4)
         fig.text(0.012, ys[row] + ph / 2, ROW_LABEL[t], rotation=90, ha="left", va="center",
                  fontsize=8.5)
-        cbar(fig, [xs[0] + 0.03, ys[row] - 0.03, pw * 1.9, 0.011], FIELD, nf, "")
-        cbar(fig, [xs[2] + 0.03, ys[row] - 0.03, pw - 0.06, 0.011], ERR, ne, "")
+        cbar(fig, [xs[0] + 0.03, ys[row] - 0.03 * 8.0 / H, pw * 1.9, 0.011 * 8.0 / H], FIELD, nf, "")
+        cbar(fig, [xs[2] + 0.03, ys[row] - 0.03 * 8.0 / H, pw - 0.06, 0.011 * 8.0 / H], ERR, ne, "")
     for ext in ("pdf", "png"):
-        fig.savefig(HERE / "figs" / f"fig_gallery2d.{ext}", dpi=300, facecolor="white")
+        fig.savefig(HERE / "figs" / f"{name}.{ext}", dpi=300, facecolor="white")
     plt.close(fig)
 
 

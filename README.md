@@ -37,6 +37,8 @@ uv pip install -e .
 uv pip install torch --index-url https://download.pytorch.org/whl/cu128
 # the 3D e3nn models additionally need
 uv pip install e3nn
+# the interactive supplement (paper/make_supplement.py, scripts/view_sample_3d.py) needs
+uv pip install -e ".[supplement]"
 ```
 
 Fetch the data and the models (nothing below runs without the caches):

@@ -60,7 +60,9 @@ def read_polycrystal_mesh(filename):
 # ------------------------------------------------------------
 
 def triangle_area_centroid(p1, p2, p3):
-    area = 0.5 * abs(np.cross(p2 - p1, p3 - p1))
+    # explicit 2-D determinant: np.cross on 2-vectors was removed in NumPy 2.x
+    a, b = p2 - p1, p3 - p1
+    area = 0.5 * abs(a[0] * b[1] - a[1] * b[0])
     centroid = (p1 + p2 + p3) / 3.0
     return area, centroid
 

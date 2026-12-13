@@ -26,6 +26,8 @@ dependencies = [
 #   uv pip install torch --index-url https://download.pytorch.org/whl/cu128
 [project.optional-dependencies]
 test = ["pytest"]
+# paper/make_supplement.py and scripts/view_sample_3d.py (interactive 3D viewer)
+supplement = ["plotly>=6"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["poly"]
